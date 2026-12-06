@@ -1,0 +1,9 @@
+# Scientific assumptions and known limitations
+
+The claims class is an experimental maximum-likelihood EM prototype: uniform initial state probabilities, homogeneous transitions, K active states plus one closure destination, fixed common Tweedie power/dispersion, and conditional independence of payments given state. The closure transition is included only for claims marked closed; open claims are right-censored at the final interval. This assumes censoring is non-informative conditional on modeled history. Reopened claims, exposure offsets, time-varying transition covariates, missing periods, state-specific dispersion, uncertainty intervals, and tail calibration are not implemented.
+
+The Tweedie density uses a finite Poisson-Gamma series window around its Poisson mean. It is not established as accurate across the full parameter or tail range. The numerical objective lacks analytic gradients and the EM procedure does not guarantee monotonicity or global convergence. Validate the density against an independent trusted implementation, assess truncation error and gradients, and add multi-start/ESS/label-identification checks before research conclusions.
+
+`lagged_design` does not shift rows: users must align all features to t-1 and construct the at-risk set correctly. `cluster_bootstrap_indices` is a primitive only; proposal-compliant generated-regressor inference must refit the first and second stages within every sampled customer/claim block.
+
+Before publication, validate likelihoods/gradients, censoring and closure handling, HMM recovery, state degeneracy, rolling-origin splits, CRPS and calibration, data adapters and all leakage controls. Data are not bundled; use legally obtained data and record provenance/version/checksums. No real-data findings are asserted by this code.
